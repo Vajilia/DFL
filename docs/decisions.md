@@ -610,6 +610,8 @@ One line each, with the reasoning. Newest last.
 - 2026-12-29: Left `PROJECT_STATUS.md` unchanged: it is a dated orientation snapshot and no milestone was accepted by this change.
 - 2026-12-29: Did not run the fast tier: no `.py` file was touched.
 
+- 2026-12-30: Re-enabled the "DFL checks" workflow and dispatched the fast tier on this branch (run 52706655357: Fast tier passed; slow tier skipped by design), because enabling is free on a public repo, reversible, and not one of the three gates. It also resumes the Monday 09:17 UTC slow-tier schedule.
+
 ## Blocked
 
-- 2026-12-29: No CI can run on PR #43 or any other branch. The "DFL checks" workflow (`.github/workflows/checks.yml`) is in state `disabled_inactivity` (GitHub disables workflows after 60 days without repository activity), so pull_request events create no run and `workflow_dispatch` is refused with 422. "Merge only on green CI" cannot be met until it is re-enabled (Actions tab, Enable workflow; or `PUT /repos/Vajilia/DFL/actions/workflows/385658299/enable`). Re-enabling also resumes the Monday 09:17 UTC slow-tier schedule. Not done by the assistant because it is a repository setting with that side effect; the PR is not merged.
+None. (Resolved 2026-12-30: the "DFL checks" workflow had gone to state `disabled_inactivity`, so no run could start and `workflow_dispatch` returned 422. It recurs whenever the repository is quiet for 60 days; re-enable it with `PUT /repos/Vajilia/DFL/actions/workflows/385658299/enable` or the Actions tab. If CI ever shows no runs at all, check this first.)
