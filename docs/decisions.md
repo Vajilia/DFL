@@ -611,6 +611,7 @@ One line each, with the reasoning. Newest last.
 - 2026-12-29: Did not run the fast tier: no `.py` file was touched.
 
 - 2026-12-30: Re-enabled the "DFL checks" workflow and dispatched the fast tier on this branch (run 52706655357: Fast tier passed; slow tier skipped by design), because enabling is free on a public repo, reversible, and not one of the three gates. It also resumes the Monday 09:17 UTC slow-tier schedule.
+- 2026-12-30: Adapted this contract for a live, deploying repository (Venice.ai ruling, Jeph's yes in chat 03:27 PST to merging): `AGENTS.md` now says DFLv2 is where new engine work goes and DFL is the live site repo, so work here is deploy-adjacent. In `.claude/settings.json`, pushes to `main` and to the `step6-rebuild` mirror, `gh pr merge`, `sudo` and every spelling of recursive `rm` ask first, and `--force-with-lease` is denied. Reason: the first version allowed `git push *`, which includes `main`; on a repo that builds the public site the production gate must be harder than in DFLv2, not softer. This supersedes the 2026-12-29 line that left pushes to `main` without a tool-level rule. The same split is recorded in DFLv2's `docs/DECIDED_WITHOUT_ASKING.md`.
 
 ## Blocked
 

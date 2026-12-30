@@ -10,6 +10,8 @@
 5. Report observations as **verified**, **untested**, or **proposed**. When requirements conflict, decide, record it under "Decided without asking" in `docs/decisions.md`, and continue (see Standing authority; a conflict that can only be settled by changing a rulebook row or `data/teams.csv` is gate (b)).
 
 ## Standing authority
+**Which repository is which.** `Vajilia/DFLv2` is where new engine work goes. This repository is the live site repository: it builds and serves the public site and its deploy scripts default to a branch kept as a mirror of `main`, so work here is deploy-adjacent. The production gate here is the harder one: pushes to `main` or the mirror branch and `gh pr merge` ask first at tool level, in addition to gate (a).
+
 - The owner delegates every decision inside the repository. Decide and proceed. Do not ask which approach, which file, which library, which rule value, which test, or whether to do the work at all.
 - If two options are defensible, pick one, record why in the commit message, and continue. Do not present a menu.
 - Only three gates, and nothing else: (a) deploying to production, (b) rewriting data/teams.csv or changing a rulebook row, (c) anything that costs money. Everything else is yours.
