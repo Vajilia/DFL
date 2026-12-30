@@ -586,3 +586,30 @@ Until now a club's page showed the Founding Day roster and people for ever, alth
 - **Judging coaches** (decided with the Commissioner): the head coach by the team's results (this season's record and division finish; with the DFL, her record added up over every season she has held the job anywhere, playoff trips, division titles, championships); the offensive coordinator by points scored a game (this season and its league rank, with the DFL, and the best season); the defensive coordinator by points allowed a game, the same way. A coordinator's number is the whole unit's result, whoever the players are, and the card says so. These come from the history, so they get richer with every season; they are plain sums of what the engine recorded.
 - **Player pages** are found by player id (`#player-<id>`, so a link stays right after the roster changes); the old `#player-<club>-<number>` still works. A player's page now shows her season: every category she has been credited in (passing, rushing, receiving, defense, kicking), from the box scores of her club's games. Her career across seasons is not shown yet; it needs each year's player totals kept (a later step).
 - **Checks** (`check_team_pages.py`): all 48 clubs' snapshot and summary at the start and end of a year, founding backstories left out, rosters changed the next year, the same seed gives the same files; on the page, the roster and staff of the year on view (and of year 1 when looking back), a season row for every year, the head coach's record equal to her seasons added up, the coordinators' lines, team statistics, player lines and pages, search finding a coach hired after year 1; and the same sections on the founding page.
+
+## Autonomy contract: standing authority replaces the read-only default (2026-12-29)
+
+`AGENTS.md` told every new assistant to stay **read-only until a specific task was approved**, and to ask for a decision whenever requirements conflicted. That default is the cause of this change: sessions stalled on questions the owner could not answer (naming, libraries, file layout, test choice), and every turn waited on approval that had no bearing on safety.
+
+- `AGENTS.md`: the "Authority and safety" section is replaced by "Standing authority" (decide and proceed; three gates only: production deploy, rewriting `data/teams.csv` or changing a rulebook row, anything that costs money), with a list of things that are not reasons to stop, an "Asking well" subsection and a "Reporting" section. The approval wording in "How to validate" and the "ask for a decision" line in "First five minutes" are removed.
+- The safety rules that were not about approval (no live-state reset, no unplanned production, migration, restart or server change, no secrets, agents and media may not fabricate outcomes, no silent rule changes) are kept unchanged in a new "Safety invariants" section.
+- `.claude/settings.json` enforces the deploy gate at the tool level: `deploy/*` and `engine/live.py` ask first; force-push and `rm -rf` are denied.
+- No engine code, golden fingerprint, rulebook row, data file or deployment was touched.
+
+## Decided without asking
+
+One line each, with the reasoning. Newest last.
+
+- 2026-12-29: Kept the non-approval safety rules as their own "Safety invariants" section instead of deleting them with "Authority and safety", because this change must not weaken production, secrets or live-league rules.
+- 2026-12-29: Also rewrote "First five minutes" item 5 ("Ask for a decision when project requirements conflict"), because it produces the same stall as the read-only default.
+- 2026-12-29: Replaced "obtain approval for intentional outcome changes" in "How to validate" with "explain it in the commit message and here"; a change that alters a rulebook row is still gate (b), so rulebook protection is unchanged.
+- 2026-12-29: In `.claude/settings.json`, also asked on `sh deploy/*`, `./deploy/*` and `python3 engine/live.py*`, and denied `git push -f *` and `git push * --force*`, because the rules as first written match only one spelling and a gate that can be bypassed by spelling is not a gate. Deny beats ask beats allow, so `python engine/*` being allowed does not open `live.py`.
+- 2026-12-29: Allowed `python3 engine/*` next to `python engine/*`, because CI and most shells expose `python3`.
+- 2026-12-29: Used the `Edit` rule for file changes; in Claude Code it covers all built-in file-editing tools, so a separate `Write` rule is not needed.
+- 2026-12-29: No tool-level deny on pushing to `main`; "branch, never main, merge on green CI" stays an `AGENTS.md` rule, since the fast tier runs on pull requests and a push rule would also block the merge path. Revisit if a direct push to `main` ever happens.
+- 2026-12-29: Left `PROJECT_STATUS.md` unchanged: it is a dated orientation snapshot and no milestone was accepted by this change.
+- 2026-12-29: Did not run the fast tier: no `.py` file was touched.
+
+## Blocked
+
+None.
