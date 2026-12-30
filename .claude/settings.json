@@ -3,6 +3,7 @@
     "allow": [
       "Read",
       "Edit",
+      "Write",
       "Glob",
       "Grep",
       "Bash(git status)",
@@ -21,20 +22,21 @@
       "Bash(rg *)",
       "Bash(find *)",
       "Bash(python engine/*)",
-      "Bash(python3 engine/*)"
+      "Bash(python3 engine/*)",
+      "Bash(pip install -r requirements.txt)"
     ],
     "ask": [
       "Bash(bash deploy/*)",
       "Bash(sh deploy/*)",
       "Bash(./deploy/*)",
       "Bash(python engine/live.py*)",
-      "Bash(python3 engine/live.py*)"
+      "Bash(python3 engine/live.py*)",
+      "Bash(rm -rf *)"
     ],
     "deny": [
       "Bash(git push --force *)",
       "Bash(git push -f *)",
-      "Bash(git push * --force*)",
-      "Bash(rm -rf *)"
+      "Bash(git push * --force*)"
     ]
   }
 }
