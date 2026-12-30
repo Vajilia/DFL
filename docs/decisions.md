@@ -612,4 +612,4 @@ One line each, with the reasoning. Newest last.
 
 ## Blocked
 
-None.
+- 2026-12-29: No CI can run on PR #43 or any other branch. The "DFL checks" workflow (`.github/workflows/checks.yml`) is in state `disabled_inactivity` (GitHub disables workflows after 60 days without repository activity), so pull_request events create no run and `workflow_dispatch` is refused with 422. "Merge only on green CI" cannot be met until it is re-enabled (Actions tab, Enable workflow; or `PUT /repos/Vajilia/DFL/actions/workflows/385658299/enable`). Re-enabling also resumes the Monday 09:17 UTC slow-tier schedule. Not done by the assistant because it is a repository setting with that side effect; the PR is not merged.
